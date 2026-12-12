@@ -1,0 +1,21 @@
+{
+  "adapter": "nextjs",
+  "pages": [
+    {
+      "html": "rendered/index.html",
+      "clicks": [
+        {
+          "id": "title",
+          "expect": "app/page.tsx:2"
+        },
+        {
+          "id": "hero",
+          "expect": "components/Hero.tsx:2"
+        }
+      ]
+    }
+  ],
+  "production": {
+    ".next/server/app/index.html": "<!doctype html><main><h1>Ship faster</h1></main>\n"
+  }
+}

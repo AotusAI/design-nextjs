@@ -1,0 +1,148 @@
+{
+  "id": "nextjs",
+  "name": "Next.js",
+  "version": "1.0.0",
+  "tier": 1,
+  "beats": [
+    "react-vite"
+  ],
+  "description": "Next.js App Router and Pages Router, webpack or Turbopack.",
+  "detect": {
+    "files": [
+      "next.config.{js,mjs,ts,cjs}"
+    ],
+    "deps": [
+      "next"
+    ],
+    "weights": {
+      "file": 0.4,
+      "dep": 0.5
+    }
+  },
+  "devServer": {
+    "command": "npm run dev",
+    "url": "http://localhost:3000",
+    "ready": "/",
+    "timeoutSec": 120,
+    "alternatives": [
+      {
+        "when": "pnpm-lock.yaml",
+        "command": "pnpm run dev"
+      },
+      {
+        "when": "yarn.lock",
+        "command": "yarn dev"
+      },
+      {
+        "when": "bun.lock{,b}",
+        "command": "bun run dev"
+      }
+    ]
+  },
+  "mapping": [
+    {
+      "kind": "build-plugin",
+      "plugin": "aotus-source-swc",
+      "attribute": "data-aotus-src"
+    },
+    {
+      "kind": "build-plugin",
+      "plugin": "aotus-source-babel",
+      "attribute": "data-aotus-src"
+    },
+    {
+      "kind": "devtools",
+      "hook": "react-owner"
+    },
+    {
+      "kind": "search"
+    }
+  ],
+  "components": {
+    "globs": [
+      "components/**/*.{tsx,jsx}",
+      "src/components/**/*.{tsx,jsx}",
+      "app/**/_components/**/*.{tsx,jsx}"
+    ],
+    "exclude": [
+      "**/*.test.*",
+      "**/*.stories.*"
+    ],
+    "kind": "react-component"
+  },
+  "styling": [
+    {
+      "glob": "*.module.{css,scss}",
+      "kind": "css-modules"
+    },
+    {
+      "glob": "*.{tsx,jsx}",
+      "kind": "tailwind"
+    }
+  ],
+  "tokenSinks": [
+    {
+      "kind": "css-vars",
+      "path": "app/globals.css"
+    }
+  ],
+  "helpers": [
+    {
+      "id": "next-swc",
+      "description": "SWC plugin (WASM) that adds data-aotus-src to JSX host elements in next dev, webpack and Turbopack. The wrapper rechecks the Next.js version at every start and falls back to the Babel loader on a mismatch.",
+      "files": [],
+      "install": "next-swc-plugin",
+      "devGuard": "next.config only adds it when NODE_ENV is \"development\"",
+      "variantPackage": "next",
+      "variants": [
+        {
+          "range": ">=16.4.0 <17.0.0",
+          "files": [
+            "aotus-source-next.cjs",
+            "aotus-source-babel.cjs",
+            "aotus-source-swc-next16-4.wasm"
+          ]
+        },
+        {
+          "range": ">=16.1.0 <16.4.0",
+          "files": [
+            "aotus-source-next.cjs",
+            "aotus-source-babel.cjs",
+            "aotus-source-swc-next16-1.wasm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next-babel",
+      "description": "A next dev webpack pre-loader running the aotus-source Babel transform on .jsx/.tsx (SWC stays on), used when no SWC build matches the Next.js version. Turbopack uses the React dev fallback instead.",
+      "files": [
+        "aotus-source-next.cjs",
+        "aotus-source-babel.cjs"
+      ],
+      "install": "next-swc-plugin",
+      "devGuard": "next.config only wraps the config when NODE_ENV is \"development\", and the loader runs only in dev webpack builds"
+    }
+  ],
+  "stripCheck": {
+    "build": [
+      "npm run build"
+    ],
+    "outputGlobs": [
+      ".next/server/**/*.{js,html,rsc}",
+      ".next/static/**/*.js"
+    ]
+  },
+  "promote": {
+    "routeFile": "app/{route}/page.tsx",
+    "indexFile": "app/page.tsx",
+    "componentFile": "components/{name}.tsx",
+    "assetDir": "public/assets/",
+    "assetUrl": "/assets/",
+    "fontDir": "app/fonts/",
+    "fontInstall": "next-font-local",
+    "motion": "tailwind",
+    "rules": "Write a Server Component page unless the screen needs state or effects; then put the interactive part in a \"use client\" component. Use next/image for raster images from /assets/ with width and height. Use next/link between promoted screens. Reuse components from components.json."
+  },
+  "editRulesFile": "skills/nextjs-design/SKILL.md"
+}
