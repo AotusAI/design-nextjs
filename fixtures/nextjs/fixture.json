@@ -15,7 +15,16 @@
       ]
     }
   ],
+  "project": {
+    "app/page.tsx": "export default function Page() {\n  return <main><h1>Ship faster</h1></main>;\n}\n",
+    "components/Hero.tsx": "export function Hero() {\n  return <section><p>Build with Design Mode</p></section>;\n}\n",
+    "next.config.ts": "export default {};\n",
+    "package.json": "{\n  \"name\": \"fixture\",\n  \"private\": true,\n  \"dependencies\": {\n    \"next\": \"16.1.0\",\n    \"react\": \"19.2.0\",\n    \"react-dom\": \"19.2.0\"\n  }\n}\n"
+  },
   "production": {
     ".next/server/app/index.html": "<!doctype html><main><h1>Ship faster</h1></main>\n"
+  },
+  "rendered": {
+    "index.html": "<main data-aotus-src=\"app/page.tsx:2:10\"><h1 id=\"title\" data-aotus-src=\"app/page.tsx:2:16\">Ship faster</h1><section data-aotus-src=\"components/Hero.tsx:2:10\"><p id=\"hero\">Build with Design Mode</p></section></main>\n"
   }
 }
